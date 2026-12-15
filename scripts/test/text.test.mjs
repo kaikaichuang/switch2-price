@@ -54,3 +54,9 @@ test('大陸譯名也能找到台灣官方譯名', () => {
   assert.ok(score([norm('大金剛 舊名')], terms('大金剛')) > 0, '原詞仍要能比對')
 })
 
+
+test('分片編號固定且在範圍內', async () => {
+  const { shard, SHARDS } = await import('../../public/js/text.js')
+  assert.equal(shard('aaaa'), shard('aaaa'))
+  for (const id of ['aaaa', 'eaaaa', 'saaaa', 'n70010000119862']) assert.ok(shard(id) >= 0 && shard(id) < SHARDS)
+})

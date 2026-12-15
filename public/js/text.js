@@ -99,3 +99,11 @@ export function score(keys, termList) {
   }
   return total
 }
+
+// 詳細資料分成 64 個檔案，遊戲頁只載入需要的那一個
+export const SHARDS = 64
+export function shard(id) {
+  let h = 5381
+  for (const c of String(id)) h = (h * 33 + c.charCodeAt(0)) >>> 0
+  return h % SHARDS
+}

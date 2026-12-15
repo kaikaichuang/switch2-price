@@ -165,3 +165,8 @@ main{min-height:70vh}
 .enter>*:nth-child(2){animation-delay:.06s}.enter>*:nth-child(3){animation-delay:.12s}.enter>*:nth-child(n+4){animation-delay:.18s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 特價即將截止：封面左上角的標籤，以及價格列裡的倒數 */
+.due{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:6px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:600;line-height:1.4;box-shadow:0 2px 8px rgb(0 0 0/.25)}
+.wi .due{top:6px;left:6px;font-size:12px;padding:2px 6px}
+.due-t{color:var(--accent);font-weight:600;font-style:normal}

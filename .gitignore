@@ -1,3 +1,4 @@
 node_modules/
-# 每次排程都會重新產生，不進版控；價格歷史 history.json 與快取要保留
+# 每次排程都會重新產生，不進版控；價格歷史在 data/history.json
 public/data/games.json
+public/data/d/

@@ -1,6 +1,6 @@
 # NS2 比價：Switch 2 遊戲資訊與跨區價格比較
 
-台灣、香港、日本、美國 eShop 的 Switch 2 遊戲價格比較網站。不需要後端，資料由抓取腳本產生成靜態 JSON。
+台灣、香港、日本、美國 eShop 的 Switch 2 與 Switch 遊戲價格比較網站。不需要後端，資料由抓取腳本產生成靜態 JSON。
 
 ## 功能
 
@@ -9,9 +9,11 @@
 - **中文名比對**：台灣區常只登記中文名，靠「遊戲代碼」把各區對上同一款（台灣 softCode、日本 icode、美國 productCode 末 5 碼，前 4 碼各區相同）。NS2 Edition 沿用 Switch 1 的代碼、會和 Switch 2 原生遊戲撞號（例如曠野之息 NS2 Edition 與瑪利歐賽車世界都是 AAAAA），所以 Edition 的鍵加上 `E` 前綴分開。沒有代碼時，用中文名裡括號的英文名、日文名裡「/」後的英文名比對。
 - **搜尋**：中文、日文、英文、簡體、平假名都可以；全形半形、™®、標點、「Nintendo Switch 2 Edition／Switch 2 版本」等寫法會先統一。
 - **Switch 2 版本標示**：Nintendo Switch 2 Edition、僅數位版（沒有盒裝）、可由 Switch 版付費升級；60fps、120fps、4K、HDR、滑鼠操作等強化項目是從官方說明文字擷取，並附原文節錄當證據。
-- **特價列表**：依折扣、最低價、跨區價差排序，可指定區域。
+- **收錄範圍**：Switch 2 遊戲（原生與 NS2 Edition）全收；Switch 一代遊戲收台灣或香港 eShop 有上架的。
+- **特價列表**：依折扣、即將截止、最低價、跨區價差排序，可指定平台與區域。
+- **即將截止**：特價剩 48 小時內的遊戲，封面左上角標示剩幾天或幾小時。
 - **願望清單與降價通知**：任一區價格低於上次看到的價格就提醒（導覽列數字＋清單頁），可設目標價，可開啟瀏覽器通知。
-- **價格歷史**：每次更新時記下有變動的價格，遊戲頁顯示史低。
+- **價格歷史**：每次更新時記下有變動的價格（`data/history.json`），遊戲頁顯示史低。
 
 ## 使用
 
@@ -29,7 +31,7 @@ npm test
 `.github/workflows/update.yml` 每 6 小時執行一次，也會在推送到 `main` 或手動觸發時執行：
 
 1. 抓取最新資料（產生 `public/data/games.json`）
-2. 把價格歷史 `public/data/history.json` 與 `data/` 快取存回 repo
+2. 把價格歷史 `data/history.json` 與美國商品快取存回 repo
 3. 把 `public/` 部署到 GitHub Pages
 
 第一次設定：repo 的 Settings → Pages → Build and deployment → Source 選「GitHub Actions」，再到 Actions 頁面手動執行一次「更新價格並發布」。
@@ -40,12 +42,14 @@ npm test
 
 | 區域 | 遊戲清單 | 價格 |
 | --- | --- | --- |
-| 台灣、香港 | 任天堂官網 Switch 2 軟體一覽（`nintendo.com/{tw,hk}/api/games/switch2`）：中文名、nsuid、代碼、支援語言、盒裝／下載版 | `api.ec.nintendo.com/v1/price` |
+| 台灣、香港 | 任天堂官網 Switch 2 軟體一覽（`/api/games/switch2`）與站內搜尋（Switch 一代）：中文名、nsuid、代碼、支援語言、盒裝／下載版 | `api.ec.nintendo.com/v1/price` |
 | 日本 | 任天堂軟體搜尋（`search.nintendo.jp`）：日文名、代碼、語言、說明文字、可升級標記 | 同上 |
-| 美國 | Nintendo 商店 Switch 2 遊戲頁與商品資料：英文名、productCode、支援語言、說明 | 同上 |
+| 美國 | Nintendo 商店的商品資料：英文名、productCode、支援語言、說明 | 同上 |
 | 匯率 | open.er-api.com（ExchangeRate-API） | |
 
 這些都是公開頁面使用的非正式端點，任天堂改版時可能要調整 `scripts/fetch.mjs`。抓取時有間隔，不要把頻率調太高。
+
+美國區要逐頁查商品才拿得到遊戲代碼，結果快取在 `data/cache/us-products.json`，一代遊戲的商品頁回應很慢，所以只查美國商店列表頁上的熱門遊戲，以及英文名猜得到的商品頁，每次最多 `US_LIMIT`（預設 300）頁，之後的排程再慢慢補。名稱只有中文、又不在熱門列表的一代遊戲，可能沒有美國價格，可以在 `data/links.json` 手動補。
 
 ## 補資料
 
@@ -61,7 +65,7 @@ public/            網站（純 HTML/CSS/JS，無建置步驟）
   js/text.js       名稱正規化與搜尋（前後端共用）
   js/store.js      願望清單存放（瀏覽器 localStorage）
   js/app.js        畫面與路由
-  data/            games.json、history.json（由 fetch 產生）
+  data/            games.json（清單，精簡格式）、d/*.json（遊戲頁的詳細資料，分 64 個檔案），都由 fetch 產生
 scripts/fetch.mjs  抓取、跨區比對、價格、匯率、歷史
 ```
 
