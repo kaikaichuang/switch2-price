@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: node scripts/fetch.mjs
+        env:
+          US_MINUTES: 20 # 美國一代遊戲商品頁回應慢，每次最多補查 20 分鐘
       - name: 保存價格歷史與快取
         run: |
           git config user.name "github-actions[bot]"
