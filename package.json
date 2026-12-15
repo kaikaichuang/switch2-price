@@ -1,0 +1,16 @@
+{
+  "name": "switch2-price",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Switch 2 遊戲資訊與跨區 eShop 價格比較",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test scripts/test/*.test.mjs"
+  },
+  "devDependencies": {
+    "opencc-js": "1.0.5"
+  },
+  "engines": { "node": ">=20" }
+}

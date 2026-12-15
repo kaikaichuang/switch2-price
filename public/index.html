@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch 2 跨區比價</title>
+<meta name="description" content="Switch 2 遊戲跨區 eShop 比價：台灣、香港、日本、美國價格換算比較，標示繁體中文、NS2 Edition、僅數位版與強化項目，附折扣排行與願望清單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar-top">
+    <a class="logo" href="#home"><b>NS2</b>比價</a>
+    <nav id="nav" class="scroll" aria-label="主要">
+      <a href="#home" data-v="home">首頁</a>
+      <a href="#games" data-v="games">全部遊戲</a>
+      <a href="#deals" data-v="deals">特價</a>
+      <a href="#wishlist" data-v="wishlist">願望清單<b id="wcount" hidden></b></a>
+    </nav>
+    <select id="cur" aria-label="幣別">
+      <option value="TWD">NT$ 新台幣</option>
+      <option value="HKD">HK$ 港幣</option>
+      <option value="JPY">¥ 日圓</option>
+      <option value="USD">US$ 美元</option>
+    </select>
+  </div>
+</header>
+<main id="view"><div class="wrap"><p class="muted" id="loading">載入中</p></div></main>
+<footer class="foot">
+  <div class="wrap">
+    <p>非任天堂官方網站。價格以各區 eShop 為準，換算僅供參考。</p>
+    <p id="src"></p>
+  </div>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
