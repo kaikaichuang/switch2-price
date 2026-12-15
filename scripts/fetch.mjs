@@ -16,6 +16,7 @@ const UA = 'Mozilla/5.0 (compatible; switch2-price/0.2)'
 const REGIONS = ['TW', 'HK', 'JP', 'US']
 const LANG = { TW: 'zh', HK: 'zh', JP: 'ja', US: 'en' }
 const US_LIMIT = Number(process.env.US_LIMIT || 300)
+const US_MINUTES = Number(process.env.US_MINUTES || 8) // 美國補查最多花幾分鐘，時間到就停，剩下的下次再查
 const PREFIX = { ns2: '', ns2e: 'E', ns1: 'S' } // 三種平台的代碼會撞號，鍵加前綴分開
 const IMG = {
   c: 'https://images.ctfassets.net/o5v89n4kg6h4/',
@@ -131,9 +132,11 @@ async function fetchUS(slugs) {
   const now = todo.slice(0, US_LIMIT)
   log(`US 商品 ${all.length}，已快取 ${all.length - todo.length}，這次補查 ${now.length}，剩 ${todo.length - now.length}`)
   let done = 0
+  const deadline = Date.now() + US_MINUTES * 60e3
   await pool(now, 3, async slug => {
+    if (Date.now() > deadline) return
     try {
-      const d = await get(`https://www.nintendo.com/_next/data/${buildId}/us/store/products/${slug}.json`, 'json', 2, 30000)
+      const d = await get(`https://www.nintendo.com/_next/data/${buildId}/us/store/products/${slug}.json`, 'json', 1, 40000)
       const st = d.pageProps?.initialApolloState || {}
       const p = Object.values(st).find(o => o?.productCode && o?.urlKey === slug) || Object.values(st).find(o => o?.productCode)
       if (!p) cache[slug] = { missing: true }
@@ -148,6 +151,7 @@ async function fetchUS(slugs) {
     if (++done % 100 === 0) { log(`US 補查 ${done}/${now.length}`); await writeJSON(cacheFile, cache) }
   })
   await writeJSON(cacheFile, cache)
+  log(`US 補查完成 ${done}/${now.length}${Date.now() > deadline ? '（時間到，其餘下次再查）' : ''}`)
   return all.map(s => ({ slug: s, ...cache[s] })).filter(p => p.code && String(p.nsuid).startsWith('7001'))
 }
 
