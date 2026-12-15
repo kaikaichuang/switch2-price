@@ -1550,13 +1550,6 @@
   ]
  },
  {
-  "id": "sbx2g",
-  "tw": "TOKYO WANTED",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "aczv",
   "tw": "Cotton Reboot!",
   "missing": [
@@ -1623,20 +1616,12 @@
   "id": "sbxh2",
   "tw": "Subliminal Backrooms Horror",
   "missing": [
-   "JP",
-   "US"
+   "JP"
   ]
  },
  {
   "id": "sbrjd",
   "tw": "化妝鏡～黃金之夢",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbyk7",
-  "tw": "No Exit 9",
   "missing": [
    "US"
   ]
@@ -1684,13 +1669,6 @@
   ]
  },
  {
-  "id": "sbyeb",
-  "tw": "Pixel Path Quest",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxdg",
   "tw": "虛妄之盒 Cubic Cosmos",
   "missing": [
@@ -1700,20 +1678,6 @@
  {
   "id": "sbx8e",
   "tw": "恍然大恐",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxp7",
-  "tw": "Dodge Mayhem",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvsd",
-  "tw": "幽靈戀愛：狩獵亡靈化身暗黑美少女 (Ghost Dating: Hunt Spirits to Create Dark Anime Girls)",
   "missing": [
    "US"
   ]
@@ -1845,13 +1809,6 @@
   ]
  },
  {
-  "id": "sbxfx",
-  "tw": "ZENONIA",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxrs",
   "tw": "溫馨喵憶",
   "missing": [
@@ -1923,24 +1880,10 @@
   ]
  },
  {
-  "id": "sa6tl",
-  "tw": "Afterlove EP",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbwpl",
   "tw": "PARCEL INSPECTION SIMULATOR",
   "missing": [
    "JP",
-   "US"
-  ]
- },
- {
-  "id": "sbxay",
-  "tw": "Arcade Archives FIGHTING GOLF",
-  "missing": [
    "US"
   ]
  },
@@ -1959,13 +1902,6 @@
   ]
  },
  {
-  "id": "sbwzk",
-  "tw": "Dicevaders",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbqtd",
   "tw": "偶像傳奇！閃耀再臨",
   "missing": [
@@ -1973,36 +1909,8 @@
   ]
  },
  {
-  "id": "sbrkf",
-  "tw": "This is Fine: Maximum Cope",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwj3",
-  "tw": "Car Drift Simulator 2027",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxz5",
   "tw": "Neatly Organized",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbgey",
-  "tw": "MainFrames",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxkh",
-  "tw": "Hidden Objects",
   "missing": [
    "US"
   ]
@@ -2022,39 +1930,10 @@
   ]
  },
  {
-  "id": "sbvmw",
-  "tw": "Queen's Blade Re:Build",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbuql",
   "tw": "BioMenace Remastered",
   "missing": [
-   "JP",
-   "US"
-  ]
- },
- {
-  "id": "sbxhv",
-  "tw": "Super Shooting Gallery Battle",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxke",
-  "tw": "Clearing Blade",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwny",
-  "tw": "Heartworm",
-  "missing": [
-   "US"
+   "JP"
   ]
  },
  {
@@ -2074,20 +1953,6 @@
  {
   "id": "sbx4x",
   "tw": "Game Shop Panic",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx88",
-  "tw": "Parkour Obby: Food Escape",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbw65",
-  "tw": "Boreal Tenebrae Act 0",
   "missing": [
    "US"
   ]
@@ -2121,60 +1986,10 @@
   ]
  },
  {
-  "id": "sbsv7",
-  "tw": "King's Blade",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbvtf",
   "tw": "Birds Watching ",
   "missing": [
-   "JP",
-   "US"
-  ]
- },
- {
-  "id": "sbd8x",
-  "tw": "Alphadia I & II",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxrl",
-  "tw": "Real Girls: Silent Heat",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx6w",
-  "tw": "Battlefront Defense",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx55",
-  "tw": "Settlement Defense",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxzv",
-  "tw": "Dream Hike",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbn55",
-  "tw": "Folly of The Wizards",
-  "missing": [
-   "US"
+   "JP"
   ]
  },
  {
@@ -2185,18 +2000,10 @@
   ]
  },
  {
-  "id": "sbwph",
-  "tw": "性感女上司: 辦公室戀愛 (My Sexy Boss: Office Romance Girls)",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbv9h",
   "tw": "小黑鸝  (The Merlies)",
   "missing": [
-   "JP",
-   "US"
+   "JP"
   ]
  },
  {
@@ -2228,13 +2035,6 @@
   ]
  },
  {
-  "id": "sbx4g",
-  "tw": "Escape from ChungaChanga: Island Survival",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxmr",
   "tw": "Cosplay女友的專屬獎勵找不同",
   "missing": [
@@ -2249,36 +2049,8 @@
   ]
  },
  {
-  "id": "sbve7",
-  "tw": "Hentai Protocol: Lesson Two",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbwpj",
   "tw": "性感男上司: 辦公室戀愛 (My Sexy Boss: Office Romance Boys)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxld",
-  "tw": "Unlock Merge",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx4j",
-  "tw": "Cat Magnifier",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbv4v",
-  "tw": " Hill Climb Legends",
   "missing": [
    "US"
   ]
@@ -2291,13 +2063,6 @@
   ]
  },
  {
-  "id": "sbxfp",
-  "tw": "Arcade Archives BALLOON BOMBER",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbwy6",
   "tw": "小怪物牧場",
   "missing": [
@@ -2305,36 +2070,8 @@
   ]
  },
  {
-  "id": "sbwwm",
-  "tw": "One Last Clip",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbn8k",
   "tw": "Tentacle Tango",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbfbf",
-  "tw": "Core Keeper",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxey",
-  "tw": "Canvas Puzzle",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbuxy",
-  "tw": "TOEM 2",
   "missing": [
    "US"
   ]
@@ -2368,29 +2105,8 @@
   ]
  },
  {
-  "id": "sbryx",
-  "tw": "BIRDCAGE",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbrhr",
   "tw": "Horror Night with Tung Tung Tung Sahur",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "savpq",
-  "tw": "Clea",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxww",
-  "tw": "Rusty Prison: Horror",
   "missing": [
    "US"
   ]
@@ -2417,22 +2133,8 @@
   ]
  },
  {
-  "id": "sbj7t",
-  "tw": "Courier",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbvju",
   "tw": "五行遊",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxjx",
-  "tw": "SENTO SURVIVOR : Slip, Grab, and Bathe in Glory!",
   "missing": [
    "US"
   ]
@@ -2447,27 +2149,6 @@
  {
   "id": "sbx4s",
   "tw": "紳士拼圖：臉紅心跳換裝",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvrt",
-  "tw": "Silent Raid",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx27",
-  "tw": "Mel The Cat",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbmdx",
-  "tw": "Shotgun Cop Man",
   "missing": [
    "US"
   ]
@@ -2494,20 +2175,6 @@
   ]
  },
  {
-  "id": "sbv2r",
-  "tw": "Tiny Crown",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwpr",
-  "tw": "反派女孩：暗黑之戀 (Villain Girls: Date the Dark Side)",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbtxx",
   "tw": "打開上鎖的保險箱: The Vault",
   "missing": [
@@ -2522,36 +2189,8 @@
   ]
  },
  {
-  "id": "sbv92",
-  "tw": " Motel Renovator Simulator",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx28",
-  "tw": "Mel The Space Cat",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbx5t",
   "tw": "與鄰居展開的 魅惑生活益智遊戲",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbt4k",
-  "tw": "Farming Camp",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvcx",
-  "tw": "Hentai Panty: Intimate Album",
   "missing": [
    "US"
   ]
@@ -2564,50 +2203,8 @@
   ]
  },
  {
-  "id": "sbvle",
-  "tw": "JALECOlle Famicom Ver. SHATTERHAND",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbwk9",
   "tw": "Elland: The Crystal Wars",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvaj",
-  "tw": "Nocturne for Cyl-Hestia",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx25",
-  "tw": "Swing Shift",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx2l",
-  "tw": "Quantum Defense",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxdy",
-  "tw": "Rollick N' Roll",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvdz",
-  "tw": "I Hear Them",
   "missing": [
    "US"
   ]
@@ -2641,50 +2238,8 @@
   ]
  },
  {
-  "id": "sbbbp",
-  "tw": "Lucky Luke - Clock",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxvm",
-  "tw": "The Pit Is Hungry",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwjv",
-  "tw": "Taxi Crew Simulator",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx4q",
-  "tw": "Super Dev Quest",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxzy",
-  "tw": "Cozy Tea House",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbv3e",
   "tw": "有這麼一個傢伙",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbuz5",
-  "tw": "Garfield - Escape From Monday",
   "missing": [
    "US"
   ]
@@ -2697,36 +2252,8 @@
   ]
  },
  {
-  "id": "sbwtr",
-  "tw": "Counter Protocol: Origins",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxws",
   "tw": "連線心動！美女水上樂園拼圖",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx29",
-  "tw": "Mel The Pyramid Cat",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbequ",
-  "tw": "OVER REQUIEMZ 奧茲國安魂曲",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxq4",
-  "tw": "Real Girls: Forbidden Glow",
   "missing": [
    "US"
   ]
@@ -2775,20 +2302,6 @@
   ]
  },
  {
-  "id": "sburs",
-  "tw": "Airport Baggage Simulator",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbu4c",
-  "tw": "Tap Monster Duel",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbr5m",
   "tw": "Maestro 大師指揮",
   "missing": [
@@ -2803,64 +2316,8 @@
   ]
  },
  {
-  "id": "sbvh6",
-  "tw": "莫諾微步 MONOWAVE",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvwu",
-  "tw": "Sweet Land Survival",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwzv",
-  "tw": "SuperSharket",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwjn",
-  "tw": "Taxi Life Simulator",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbv4z",
-  "tw": "Paddle Paddle Paddle",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbv94",
-  "tw": "Hotel Empire - Check Inn",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbkvh",
-  "tw": "Dimensional Animals",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxpl",
   "tw": "16變化 校園生存戰！",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbg7k",
-  "tw": "Tower of Dreams",
   "missing": [
    "US"
   ]
@@ -2887,13 +2344,6 @@
   ]
  },
  {
-  "id": "sbwys",
-  "tw": "Ragdoll Kart Simulator 2026",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxw6",
   "tw": "Rogue Vault",
   "missing": [
@@ -2903,27 +2353,6 @@
  {
   "id": "sbxdp",
   "tw": "怪盜幻影與不可思議的證據",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxnf",
-  "tw": "Quiz Challenge Multiplayer",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxyt",
-  "tw": "Yummy Yummy Cook Book",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sblgh",
-  "tw": "Spirit Valor",
   "missing": [
    "US"
   ]
@@ -2950,29 +2379,8 @@
   ]
  },
  {
-  "id": "sbxt7",
-  "tw": "Very Scary Game",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxs4",
-  "tw": "My Clothing Store Simulator",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxxl",
   "tw": "Zombie Siege",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvsj",
-  "tw": "Art Rally Simulator",
   "missing": [
    "US"
   ]
@@ -2986,43 +2394,8 @@
   ]
  },
  {
-  "id": "sa6j2",
-  "tw": "Werewolf Online",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwcf",
-  "tw": "像素獵人：復古主機變男友 (Pixel Hunters: Turn Retro Consoles into your Boyfriend)",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxxd",
   "tw": "美麗世界的美女 寫真拼圖",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbtmt",
-  "tw": "AKIBA LOST (秋葉原迷蹤)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvsf",
-  "tw": "Cat Adventure",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sa3fa",
-  "tw": "殖民者 (The Colonists)",
   "missing": [
    "US"
   ]
@@ -3035,50 +2408,8 @@
   ]
  },
  {
-  "id": "sbxhb",
-  "tw": "Shape Wars",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbw8j",
-  "tw": "Arcade Archives Mr.Do!'s Castle",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbw8q",
-  "tw": "Lordcraft",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbl7p",
   "tw": "璃夢泡影之世外浮城 -trail-",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbs99",
-  "tw": "Au Revoir (永生公司)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbval",
-  "tw": "Triple Trouble: Panty Secrets",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwce",
-  "tw": "像素獵人：讓復古主機變成你的女友 (Pixel Hunters: Turn Retro Consoles into your Girlfriend)",
   "missing": [
    "US"
   ]
@@ -3098,13 +2429,6 @@
   ]
  },
  {
-  "id": "sbuzt",
-  "tw": "Blocky Blast",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbv66",
   "tw": "Artis Impact 愛氏物語",
   "missing": [
@@ -3112,22 +2436,8 @@
   ]
  },
  {
-  "id": "sbxfk",
-  "tw": "Scary Ring",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxfc",
   "tw": "Chopper Strike 2",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwha",
-  "tw": "Jane Austen's 8-bit Adventure",
   "missing": [
    "US"
   ]
@@ -3142,13 +2452,6 @@
  {
   "id": "sbsyd",
   "tw": "霓虹三國 -Echoes of the Lost-",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx2z",
-  "tw": "Obby Sword Master",
   "missing": [
    "US"
   ]
@@ -3175,34 +2478,6 @@
   ]
  },
  {
-  "id": "sbrqy",
-  "tw": "Another Eden Begins",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbu33",
-  "tw": "木木屋 (Woodo)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbq6l",
-  "tw": "林中小女巫",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbu2z",
-  "tw": "TCG Card Shop Simulator",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbvws",
   "tw": "100 Romantic Hidden Cats",
   "missing": [
@@ -3217,13 +2492,6 @@
   ]
  },
  {
-  "id": "sbhqa",
-  "tw": "Ginger - The Tooth Fairy",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sayrg",
   "tw": "咒術迴戰 雙華亂舞",
   "missing": [
@@ -3233,13 +2501,6 @@
  {
   "id": "sbxq6",
   "tw": "選一選，完成！平假名單字測驗",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbh4m",
-  "tw": "Matsutake Game",
   "missing": [
    "US"
   ]
@@ -3281,13 +2542,6 @@
   ]
  },
  {
-  "id": "sbxff",
-  "tw": "War the Knights",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxeu",
   "tw": "街角心動快照",
   "missing": [
@@ -3302,36 +2556,8 @@
   ]
  },
  {
-  "id": "sbwfp",
-  "tw": "Touhou: Lost Branch of Legend",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwk7",
-  "tw": "Train Plus Japan Drive Western Japan Trains! Rapid Service Edition",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbn8s",
-  "tw": "Undivine",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbbjt",
   "tw": "關於我轉生變成史萊姆這檔事 坦派斯特開拓譚",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvye",
-  "tw": "Monster Slingshot Smash",
   "missing": [
    "US"
   ]
@@ -3344,13 +2570,6 @@
   ]
  },
  {
-  "id": "sbv6n",
-  "tw": "One-inch Tactics",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbvvc",
   "tw": "Hockey Beasts (冰球猛獸)",
   "missing": [
@@ -3358,57 +2577,8 @@
   ]
  },
  {
-  "id": "sbwsy",
-  "tw": "Cats Around Us: Black Cat",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwpg",
-  "tw": "錯誤404：消失的動漫男孩 (Bug Error 404: Anime Boys Not Found)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwsn",
-  "tw": "Flipi Rivals",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbhcn",
-  "tw": "哆啦A夢的銅鑼燒店物語 (Doraemon Dorayaki Shop Story)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxul",
-  "tw": "Roll Golf",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxbx",
-  "tw": "Crayon Story: Thumbelina",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbb6u",
   "tw": "SPY×FAMILY 間諜家家酒 日記大作戰",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvxd",
-  "tw": "Lamp Clicker",
   "missing": [
    "US"
   ]
@@ -3423,13 +2593,6 @@
  {
   "id": "sbxdl",
   "tw": "無人房間的真相",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sa2vk",
-  "tw": "Myastere -Ruins of Deazniff-",
   "missing": [
    "US"
   ]
@@ -3477,20 +2640,6 @@
   ]
  },
  {
-  "id": "sbxaj",
-  "tw": "Circuit Flow",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxvg",
-  "tw": "4096 Space Traders Era",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sawfw",
   "tw": "千變的迷宮 風來的希煉 命運之塔與命運之骰",
   "missing": [
@@ -3513,13 +2662,6 @@
   ]
  },
  {
-  "id": "sbxde",
-  "tw": "Manalia Notes -A memory of innocence- ",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxks",
   "tw": "輕鬆解謎 零碎時間 推理",
   "missing": [
@@ -3529,20 +2671,6 @@
  {
   "id": "sbqmt",
   "tw": "BROKEN FIELDS: Stay or Run? (破碎田野：留下還是逃跑？)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbl5f",
-  "tw": "發條兔子 (Clockwork Rabbit)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbhp9",
-  "tw": "Dungeon Arsenal",
   "missing": [
    "US"
   ]
@@ -3576,29 +2704,8 @@
   ]
  },
  {
-  "id": "salhz",
-  "tw": "噬神者3",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxdu",
   "tw": "美女們的心動寫真",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxct",
-  "tw": "Hidden Girls: Tropical Vibes",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbw5t",
-  "tw": "Super Takoyaki Battle",
   "missing": [
    "US"
   ]
@@ -3618,41 +2725,6 @@
   ]
  },
  {
-  "id": "sbwuu",
-  "tw": "Supermarket Simulator - Grocery Store",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwec",
-  "tw": "Arcade Archives KARNOV",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwpe",
-  "tw": "錯誤404：失蹤的動漫少女 (Bug Error 404: Anime Girls Not Found)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbk6u",
-  "tw": "Aidan In Danger",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxtl",
-  "tw": "Rhythm Flow",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxdn",
   "tw": "這則傳聞，幾分是真？都市傳說謎團",
   "missing": [
@@ -3663,27 +2735,12 @@
   "id": "sbxfd",
   "tw": "Queen's Garden: Halloween",
   "missing": [
-   "JP",
-   "US"
-  ]
- },
- {
-  "id": "sbxg3",
-  "tw": "My Mart",
-  "missing": [
-   "US"
+   "JP"
   ]
  },
  {
   "id": "sbw8z",
   "tw": "教室謎案 課堂背後隱藏的真相",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbmtg",
-  "tw": "Beef Cat Ultra",
   "missing": [
    "US"
   ]
@@ -3703,22 +2760,8 @@
   ]
  },
  {
-  "id": "sbxkx",
-  "tw": "Real Girls: Midnight Desire",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbcjw",
   "tw": "詭謎房間 : 找出真相",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbw3k",
-  "tw": "Drift Club: Street Legends",
   "missing": [
    "US"
   ]
@@ -3734,29 +2777,7 @@
   "id": "sbxfy",
   "tw": "Big Adventure: Trip to Europe 13 Collector's Edition",
   "missing": [
-   "JP",
-   "US"
-  ]
- },
- {
-  "id": "sbwmq",
-  "tw": "Far Primal Survival",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxge",
-  "tw": "Black Flower",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvke",
-  "tw": "Resonant Blade",
-  "missing": [
-   "US"
+   "JP"
   ]
  },
  {
@@ -3771,13 +2792,6 @@
   "tw": "你的視線，被發現了",
   "missing": [
    "JP",
-   "US"
-  ]
- },
- {
-  "id": "sa826",
-  "tw": "KUBO 3",
-  "missing": [
    "US"
   ]
  },
@@ -3804,13 +2818,6 @@
   ]
  },
  {
-  "id": "sbwaf",
-  "tw": "Asdivine Knot",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "abz4",
   "tw": "軌道雙子星：全球朋友通行證",
   "missing": [
@@ -3818,29 +2825,8 @@
   ]
  },
  {
-  "id": "sbwe9",
-  "tw": "Magic Kittens Merge",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbrhp",
   "tw": "相當木奉王求 Re: Return of KUSOGAKI",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbw3c",
-  "tw": "DopePie Survivors 3D",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbunm",
-  "tw": "AereA",
   "missing": [
    "US"
   ]
@@ -3863,8 +2849,7 @@
   "id": "sbgxz",
   "tw": "Educational Family Games",
   "missing": [
-   "JP",
-   "US"
+   "JP"
   ]
  },
  {
@@ -3889,27 +2874,6 @@
   ]
  },
  {
-  "id": "sbwn3",
-  "tw": "Warnet Life",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sa6cj",
-  "tw": "NinNinDays2",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxqf",
-  "tw": "Evergreen Quest",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbw2k",
   "tw": "霓虹辣妹：泳池寫真拼圖",
   "missing": [
@@ -3917,120 +2881,8 @@
   ]
  },
  {
-  "id": "sbxxe",
-  "tw": "Radon Blast 2",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxua",
-  "tw": "Nutty Gunner: 2D Squirrel Shooter",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxlf",
-  "tw": "Horse Spirit Valley",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxvk",
-  "tw": "Color Lines",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvhe",
-  "tw": "罪惡之心：危險女孩戀愛模擬 (Criminal Hearts: Obsession Bad Girls Dating Sim)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxtb",
-  "tw": "兔子和烏龜的殘酷跳躍比賽 (RABBIT AND TURTLE HARSH JUMP RACE)",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbcsc",
   "tw": "隱藏照片推理：看懂真相後更恐怖",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvj2",
-  "tw": "Pirate Havoc",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwah",
-  "tw": "Paper Airplane Flying Game",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sa9ak",
-  "tw": "Conquest: Global Domination",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "saw78",
-  "tw": "NinNinDays",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwm9",
-  "tw": "Squad Legends - Battle Royale",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbw66",
-  "tw": "No More Slimes!!",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvw4",
-  "tw": "小狗幽靈 (Puppergeist)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxcs",
-  "tw": "Hidden Girls: Bikini Dreams",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbsw3",
-  "tw": "Supermarket Electronic",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbur7",
-  "tw": "Super Woden Rally Edge",
   "missing": [
    "US"
   ]
@@ -4050,13 +2902,6 @@
   ]
  },
  {
-  "id": "sbxdk",
-  "tw": "Real Girls: Velvet Flame",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxgq",
   "tw": "特種部隊: 黑夜降臨(Special Forces: Blackout)",
   "missing": [
@@ -4064,64 +2909,8 @@
   ]
  },
  {
-  "id": "sbw55",
-  "tw": "Drones Attack",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxp3",
-  "tw": "King's Descent",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwg3",
-  "tw": "Veiled Edge",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwn6",
-  "tw": "Gelatinous: Humanity Lost",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwss",
-  "tw": "Arcade Archives ARKANOID REVENGE OF DOH",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwzt",
-  "tw": "The Square Ones",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbwga",
   "tw": "Adventure of Kanjiro Chapter 2",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sa3pw",
-  "tw": "Radon Blast",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwvv",
-  "tw": "Parking Problem",
   "missing": [
    "US"
   ]
@@ -4136,20 +2925,6 @@
  {
   "id": "sbsp7",
   "tw": "Marsupilami 2 - Salsa Palombia",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvhf",
-  "tw": "罪惡心動：危險壞男孩戀愛模擬 (Criminal Hearts: Obsession Bad Boys Dating Sim)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbtsu",
-  "tw": "星際車手 (Star Racer)",
   "missing": [
    "US"
   ]
@@ -4183,57 +2958,8 @@
   ]
  },
  {
-  "id": "sbkfl",
-  "tw": "METAL GEAR SOLID: MASTER COLLECTION Vol.2 BONUS CONTENT",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxlr",
-  "tw": "Astrava",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvs6",
-  "tw": "Tearscape",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbsvf",
-  "tw": "Word Quest Nature",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvq4",
-  "tw": "Horripilant",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbu9m",
-  "tw": "獸人戀愛：狂野美少年 (Therian Crush: Wild Animal Boys)",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbw7d",
   "tw": "Roots in the Sky - The Hand of Glory 2",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxgy",
-  "tw": "Escape Room: The Secret Portal Puzzle",
   "missing": [
    "US"
   ]
@@ -4246,22 +2972,8 @@
   ]
  },
  {
-  "id": "sbxku",
-  "tw": "School Sweets Discovery ～granulated sugar edition～",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbhsq",
   "tw": "燃燒吧！乙女道士 ～華遊戀語～",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbwv8",
-  "tw": "Magnetail",
   "missing": [
    "US"
   ]
@@ -4277,29 +2989,7 @@
   "id": "sbv49",
   "tw": "Lethal Corporation",
   "missing": [
-   "JP",
-   "US"
-  ]
- },
- {
-  "id": "sbu9k",
-  "tw": "獸娘戀愛：野性女孩圖鑑 (Therian Crush: Wild Animal Girls)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbvxv",
-  "tw": "Ducks In Disguise",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbw7q",
-  "tw": "Project City",
-  "missing": [
-   "US"
+   "JP"
   ]
  },
  {
@@ -4310,22 +3000,8 @@
   ]
  },
  {
-  "id": "sbw43",
-  "tw": "Mahjongus: The Warlock Within",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbrns",
   "tw": "逃脫遊戲 R00M 06",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxek",
-  "tw": "GIRAFFE RAISING GAME ~Reach for the sky~",
   "missing": [
    "US"
   ]
