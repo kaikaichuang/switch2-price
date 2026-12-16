@@ -36,7 +36,8 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a)
 const readJSON = async (f, d) => existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : d
 const writeJSON = (f, v, pretty) => writeFile(f, JSON.stringify(v, null, pretty ? 1 : 0) + '\n')
 
-async function get(url, type = 'json', tries = 3, timeout = 45000) {
+// 任天堂的 API 偶爾會短暫回 HTTP 500，預設重試 5 次、間隔逐步拉長
+async function get(url, type = 'json', tries = 5, timeout = 45000) {
   for (let i = 1; ; i++) {
     try {
       const r = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(timeout) })
@@ -44,7 +45,7 @@ async function get(url, type = 'json', tries = 3, timeout = 45000) {
       return type === 'json' ? await r.json() : await r.text()
     } catch (e) {
       if (i >= tries) throw new Error(`${url} → ${e.message}`)
-      await sleep(800 * 2 ** i)
+      await sleep(Math.min(20000, 800 * 2 ** i))
     }
   }
 }
