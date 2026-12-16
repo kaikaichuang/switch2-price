@@ -136,8 +136,7 @@ main{min-height:70vh}
 .dl dd{font-size:15px}
 .feat{display:block;margin-bottom:10px}
 .feat:last-child{margin-bottom:0}
-.feat q{display:block;color:var(--muted);font-size:13px;line-height:1.55;margin-top:2px;quotes:"「" "」"}
-.feat cite{font-style:normal;font-size:12px;color:var(--muted)}
+.feat cite{font-style:normal;font-size:12px;color:var(--muted);margin-left:8px}
 
 /* 願望清單 */
 .alerts{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:var(--r-md);padding:4px 18px 16px;margin-bottom:32px}
@@ -173,7 +172,7 @@ main{min-height:70vh}
 .wi .due{top:6px;left:6px;height:22px;font-size:12px;padding:0 6px}
 .due-t{color:var(--accent);font-weight:600;font-style:normal}
 
-/* 遊戲頁：評價、影片與圖片、介紹 */
+/* 遊戲頁：評價、影片與圖片 */
 .rates{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:18px}
 .rates>span{display:flex;flex-direction:column;line-height:1.25;font-size:14px}
 .rates small{font-size:12px;color:var(--muted)}
@@ -188,9 +187,6 @@ main{min-height:70vh}
 .play::after{content:"";position:absolute;left:25px;top:20px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
 .seg{display:flex;gap:6px}
 .seg .chip{min-height:36px}
-.about{max-width:70ch}
-.catch{font-weight:600;font-size:17px;margin-bottom:10px}
-.desc{white-space:pre-line;line-height:1.8;margin-bottom:8px}
 .prow.steam{border-top:1px dashed var(--line)}
 .prow .rn .pc{color:var(--muted);font-weight:400}
 .prow.steam.is-low .rn .pc{color:var(--accent)}
@@ -213,5 +209,7 @@ main{min-height:70vh}
 .chart .dot.low{fill:var(--accent)}
 .chart .lowline{stroke:var(--accent);stroke-dasharray:4 4}
 .chart .lowtxt{font-size:11px;fill:var(--accent)}
+.chart .regline{stroke:var(--muted);stroke-dasharray:6 4}
+.chart .regtxt{font-size:11px;fill:var(--muted);text-anchor:end}
 .chart .guide{stroke:var(--muted);stroke-dasharray:2 3}
 .tip{position:absolute;top:8px;width:120px;padding:4px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:12px;text-align:center;pointer-events:none}

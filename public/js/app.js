@@ -122,7 +122,7 @@ async function loadDetail(g) {
   const d = (await shards.get(n))[g.id] || {}
   Object.assign(g, {
     publisher: d.pub || null, relFrom: d.rf || null, langs: d.l || [], genre: d.g || [], code: d.c || null, feats: d.ft || [], note: d.no || null, hist: d.hi || {},
-    catch: d.hc || null, desc: { ja: d.ja || null, en: d.en || null }, shots: d.sh || [], videos: d.yt || [], steam: d.st || null, _d: true,
+    shots: d.sh || [], videos: d.yt || [], steam: d.st || null, _d: true,
   })
   for (const [r, ns] of Object.entries(d.ns || {})) if (g.r[r]) g.r[r].nsuid = ns
   if (d.us && g.r.US) g.r.US.slug = d.us
@@ -499,7 +499,6 @@ async function game(g) {
   </section>
   ${histSection(g)}
   ${gallery(g)}
-  ${about(g)}
   <section class="sec"><div class="cols">
     <div>
       <div class="head"><h2>版本</h2></div>
@@ -508,7 +507,7 @@ async function game(g) {
         ${g.pkg !== null ? `<dt>形式</dt><dd>${g.pkg ? '盒裝、下載版' : '僅下載版，無盒裝'}</dd>` : ''}
         ${g.upgrade ? '<dt>升級</dt><dd>可從 Switch 版付費升級</dd>' : ''}
         ${g.demo ? '<dt>體驗版</dt><dd>有</dd>' : ''}
-        ${g.feats.length ? `<dt>強化</dt><dd>${g.feats.map(f => `<span class="feat"><b>${esc(f.f)}</b><q>${esc(f.q)}</q><cite>${esc(SRC[f.src] || f.src)}</cite></span>`).join('')}</dd>` : ''}
+        ${g.feats.length ? `<dt>強化</dt><dd>${g.feats.map(f => `<span class="feat"><b>${esc(f.f)}</b><cite>依${esc(SRC[f.src] || f.src)}</cite></span>`).join('')}</dd>` : ''}
         ${g.note ? `<dt>備註</dt><dd>${esc(g.note)}</dd>` : ''}
       </dl>
     </div>
@@ -527,7 +526,6 @@ async function game(g) {
   </div></section></div>`
   bindWish(g)
   bindGallery()
-  bindAbout(g)
   bindHist(g)
 }
 
@@ -561,15 +559,16 @@ function drawHist(g) {
   const svg = $('#hsvg')
   if (!svg) return
   const { pts, end, cur, now: nowP } = histSeries(g)
+  const reg = g.r[HR.r].reg || 0
   const vals = pts.map(x => x[1])
-  const lo = Math.min(...vals), hi = Math.max(...vals)
+  const lo = Math.min(...vals), hi = Math.max(...vals, reg)
   const loDate = g.hist[HR.r].find(x => x[1] === lo)?.[0] || today
-  const isLow = nowP <= lo && hi > lo
+  const isLow = nowP <= lo && Math.max(...vals) > lo // 紀錄裡出現過更高的價格才算「目前史低」
   $('#hstats').innerHTML = [
-    ['目前', nowP, isLow ? '目前史低' : ''],
-    ['史低', lo, date(loDate)],
-    ['高峰', hi, ''],
-  ].map(([k, v, note], i) => `<div class="${i === 1 ? 'lo' : ''}${i === 0 && isLow ? ' lo' : ''}"><span>${k}</span><b>${inCur(v, cur)}</b><small>${cur !== st.cur ? money(v, cur) + ' ' : ''}${esc(note)}</small></div>`).join('')
+    ['目前', nowP, isLow ? '目前史低' : '', isLow],
+    [`史低（${date(g.hist[HR.r][0][0]).slice(5)} 起）`, lo, date(loDate), isLow],
+    ['原價', reg, '', false],
+  ].filter(x => x[1]).map(([k, v, note, mark]) => `<div class="${mark ? 'lo' : ''}"><span>${esc(k)}</span><b>${inCur(v, cur)}</b><small>${cur !== st.cur ? money(v, cur) + ' ' : ''}${esc(note)}</small></div>`).join('')
 
   const W = svg.clientWidth || 600, H = 240, L = 64, R = 12, T = 14, B = 28
   const start = HR.days ? end - HR.days * 864e5 : Math.min(pts[0][0], end - 7 * 864e5)
@@ -578,7 +577,7 @@ function drawHist(g) {
   if (!s.length) s.push([start, pts[0][1]])
   s.push([end, s[s.length - 1][1]])
   const vs = s.map(x => conv(x[1], cur))
-  let ymin = Math.min(...vs, conv(lo, cur)), ymax = Math.max(...vs)
+  let ymin = Math.min(...vs, conv(lo, cur)), ymax = Math.max(...vs, conv(reg, cur))
   if (ymax - ymin < ymax * 0.1) { ymin -= ymax * 0.1; ymax += ymax * 0.05 }
   const x = t => L + (t - Math.max(start, s[0][0])) / (end - Math.max(start, s[0][0]) || 1) * (W - L - R)
   const y = v => T + (1 - (v - ymin) / (ymax - ymin || 1)) * (H - T - B)
@@ -596,11 +595,13 @@ function drawHist(g) {
   if (!xt.length) xt.push(t0)
   const short = v => SYM[st.cur] + Math.round(v).toLocaleString('en-US')
   const ylo = y(conv(lo, cur))
+  const yreg = reg ? y(conv(reg, cur)) : null
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`)
   svg.setAttribute('height', H)
   svg.innerHTML = `
     ${yt.map(v => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="yl" x="${L - 8}" y="${(y(v) + 4).toFixed(1)}">${short(v)}</text>`).join('')}
     ${xt.map(t => `<text class="xl" x="${x(t).toFixed(1)}" y="${H - 8}">${day(t)}</text>`).join('')}
+    ${yreg !== null && reg > lo ? `<line class="regline" x1="${L}" x2="${W - R}" y1="${yreg.toFixed(1)}" y2="${yreg.toFixed(1)}"/><text class="regtxt" x="${W - R - 4}" y="${(yreg - 6).toFixed(1)}">原價 ${short(conv(reg, cur))}</text>` : ''}
     <line class="lowline" x1="${L}" x2="${W - R}" y1="${ylo.toFixed(1)}" y2="${ylo.toFixed(1)}"/>
     <text class="lowtxt" x="${L + 6}" y="${(ylo - 6).toFixed(1)}">史低 ${short(conv(lo, cur))}</text>
     <path class="line" d="${d}"/>
@@ -680,24 +681,6 @@ function bindGallery() {
   })
 }
 
-const ABOUT = { ja: ['日文', '日本官網說明'], en: ['English', '美國商店說明'] }
-function about(g) {
-  const langs = Object.keys(ABOUT).filter(k => g.desc[k])
-  if (!langs.length) return ''
-  return `<section class="sec">
-    <div class="head"><h2>介紹</h2>${langs.length > 1 ? `<div class="seg">${langs.map((k, i) => `<button class="chip" type="button" data-lang="${k}" aria-pressed="${!i}">${ABOUT[k][0]}</button>`).join('')}</div>` : ''}</div>
-    <div class="about" id="about">${aboutText(g, langs[0])}</div>
-  </section>`
-}
-const aboutText = (g, k) => `${k === 'ja' && g.catch ? `<p class="catch">${esc(g.catch)}</p>` : ''}<p class="desc">${esc(g.desc[k])}</p><p class="muted small">${ABOUT[k][1]}</p>`
-function bindAbout(g) {
-  for (const b of view.querySelectorAll('[data-lang]')) {
-    b.addEventListener('click', () => {
-      for (const x of view.querySelectorAll('[data-lang]')) x.setAttribute('aria-pressed', x === b)
-      $('#about').innerHTML = aboutText(g, b.dataset.lang)
-    })
-  }
-}
 
 function bindWish(g) {
   const box = $('#wish')
