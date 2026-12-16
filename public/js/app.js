@@ -49,8 +49,8 @@ const day = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDat
 const dayTime = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}` }
 const date = s => String(s).replaceAll('-', '/')
 const left = ms => { const h = ms / HOUR; return h < 24 ? `剩 ${Math.max(1, Math.ceil(h))} 小時` : `剩 ${Math.ceil(h / 24)} 天` }
+// 台灣 eShop 沒有網頁版（任天堂官網的台灣商品也不放商店連結），只能在主機上購買
 const eshop = (r, p) => p.nsuid && ({
-  TW: `https://ec.nintendo.com/TW/zh/titles/${p.nsuid}`,
   HK: `https://ec.nintendo.com/HK/zh/titles/${p.nsuid}`,
   JP: `https://store-jp.nintendo.com/item/software/D${p.nsuid}`,
   US: p.slug ? `https://www.nintendo.com/us/store/products/${p.slug}/` : `https://ec.nintendo.com/US/en/titles/${p.nsuid}`,
@@ -224,7 +224,11 @@ function spot(g) {
 
 function priceRows(g) {
   const top = Math.max(...g._o.map(o => o.twd), g.steam?.p?.[0] || 0, 1)
-  const go = (r, p) => { const u = eshop(r, p); return u ? `<a class="link" href="${esc(u)}" target="_blank" rel="noopener">eShop</a>` : '<span></span>' }
+  const go = (r, p) => {
+    const u = eshop(r, p)
+    if (u) return `<a class="link" href="${esc(u)}" target="_blank" rel="noopener">eShop</a>`
+    return r === 'TW' ? '<span class="muted small">主機購買</span>' : '<span></span>'
+  }
   return REGIONS.map(r => {
     const p = g.r[r]
     if (!p?.now) return `<div class="prow na"><span class="rn">${REG[r]}</span><span class="sub">${p ? STATUS[p.st] || '暫無價格' : '未上架'}</span>${p ? go(r, p) : ''}</div>`
