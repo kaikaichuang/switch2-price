@@ -1,7 +1,7 @@
 // 抓取台灣、香港、日本、美國 eShop 的 Switch 2 與 Switch 遊戲與價格，合併成同一份遊戲資料。
 //   node scripts/fetch.mjs
 //   US_LIMIT=300 node scripts/fetch.mjs   每次最多補查幾個美國商品頁（結果會快取）
-// 輸出：public/data/games.json（清單）、public/data/d/*.json（詳細資料、介紹、截圖、評價）、
+// 輸出：public/data/games.json（清單）、public/data/d/*.json（詳細資料、截圖、評價）、
 //       data/history.json（價格歷史）、data/match-report.json
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
@@ -478,13 +478,10 @@ async function main() {
     if (relFrom) det.rf = relFrom
     if (langs.length) det.l = langs
     if (jx?.genre?.length) det.g = jx.genre
-    if (feats.length) det.ft = feats
+    if (feats.length) det.ft = feats.map(({ f, src }) => ({ f, src }))
     if (ov.note) det.no = ov.note
     if (hist[g.id]) det.hi = hist[g.id]
-    // 介紹、截圖、影片：日本官方資料最完整；英文介紹來自美國商店（Switch 2 為主）
-    if (jx?.hcopy?.[0]) det.hc = jx.hcopy[0]
-    if (jx?.text?.trim()) det.ja = jx.text.trim().slice(0, 2000)
-    if (ux?.desc?.trim()) det.en = ux.desc.trim().slice(0, 2000)
+    // 截圖、影片來自日本官方資料（介紹文字只有日文、英文，網站不顯示，所以不存）
     if (jx?.sslurl?.length) det.sh = jx.sslurl.slice(0, 8)
     const yt = [...new Set((jx?.mvurl || []).map(u => String(u).match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1]).filter(Boolean))]
     if (yt.length) det.yt = yt.slice(0, 4)
