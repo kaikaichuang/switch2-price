@@ -34,6 +34,8 @@ npm test
 2. 把價格歷史 `data/history.json` 與美國商品快取存回 repo
 3. 把 `public/` 部署到 GitHub Pages
 
+推送到 `main` 時，如果沒改到 `scripts/fetch.mjs` 或 `data/` 裡的對應資料，會沿用線上網站目前的資料，幾分鐘內就部署完成；否則重新抓取（約 30 分鐘）。要強制重新抓取，到 Actions 頁面手動執行。
+
 第一次設定：repo 的 Settings → Pages → Build and deployment → Source 選「GitHub Actions」，再到 Actions 頁面手動執行一次「更新價格並發布」。
 
 封面圖直接讀任天堂官網的圖片網址，不存進 repo。`games.json` 每次都重新產生，也不進版控。

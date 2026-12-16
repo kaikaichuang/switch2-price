@@ -17,15 +17,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: node scripts/fetch.mjs
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: 準備資料
         env:
           US_MINUTES: 20 # 美國一代遊戲商品頁回應慢，每次最多補查 20 分鐘
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          SITE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          # 推送時如果沒改到抓取程式或對應資料，沿用線上資料（幾分鐘內部署）；其他情況重新抓取
+          if [ "$EVENT" = push ] \
+            && git diff --quiet "$BEFORE" HEAD -- scripts/fetch.mjs data/links.json data/aliases.json data/overrides.json \
+            && node scripts/reuse-live.mjs "$SITE"; then
+            echo "沿用線上資料"
+          else
+            node scripts/fetch.mjs
+          fi
       - name: 保存價格歷史與快取
         run: |
           git config user.name "github-actions[bot]"
@@ -36,7 +52,6 @@ jobs:
             git pull --rebase --quiet
             git push
           fi
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
