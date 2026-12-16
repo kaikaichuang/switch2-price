@@ -1250,7 +1250,8 @@
   "id": "sby5p",
   "tw": "Drive Over the Hills",
   "missing": [
-   "JP"
+   "JP",
+   "US"
   ]
  },
  {
@@ -1890,13 +1891,6 @@
  {
   "id": "sbx9u",
   "tw": "慵懶女友的 假日觀察拼圖",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbww7",
-  "tw": "春之聲，宛如你 / The Sound of Spring Is Like You",
   "missing": [
    "US"
   ]

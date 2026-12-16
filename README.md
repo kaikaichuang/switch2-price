@@ -13,6 +13,9 @@
 - **特價列表**：依折扣、即將截止、最低價、跨區價差排序，可指定平台與區域。
 - **即將截止**：特價剩 48 小時內的遊戲，封面左上角標示剩幾天或幾小時。
 - **願望清單與降價通知**：任一區價格低於上次看到的價格就提醒（導覽列數字＋清單頁），可設目標價，可開啟瀏覽器通知。
+- **Steam 對照**：有同名 PC 版的遊戲，遊戲頁會列出 Steam 台灣區價格，並顯示 Metacritic 媒體評分與 Steam 玩家推薦數（任天堂 eShop 沒有公開的玩家評分）。只對上英文名稱相同的遊戲。
+- **遊戲介紹**：日本官網的介紹文字、截圖與 YouTube 影片；Switch 2 遊戲另有美國商店的英文介紹。台灣、香港 eShop 的中文介紹沒有公開的取得方式，所以沒有中文介紹。
+- **成人擦邊類遊戲**：名稱有明確字眼、整批上架這類遊戲的發行商、或台灣分級 15 歲以上且名稱強調女孩美女的遊戲，不會出現在首頁與列表，搜尋名稱時才會出現。
 - **價格歷史**：每次更新時記下有變動的價格（`data/history.json`），遊戲頁顯示史低。
 
 ## 使用
@@ -47,6 +50,7 @@ npm test
 | 台灣、香港 | 任天堂官網 Switch 2 軟體一覽（`/api/games/switch2`）與站內搜尋（Switch 一代）：中文名、nsuid、代碼、支援語言、盒裝／下載版 | `api.ec.nintendo.com/v1/price` |
 | 日本 | 任天堂軟體搜尋（`search.nintendo.jp`）：日文名、代碼、語言、說明文字、可升級標記 | 同上 |
 | 美國 | Nintendo 商店的商品資料：英文名、productCode、支援語言、說明 | 同上 |
+| Steam | 商店搜尋與 `appdetails`（Metacritic 分數、推薦數、台灣區價格），對應結果快取在 `data/cache/steam.json` | `appdetails` |
 | 匯率 | open.er-api.com（ExchangeRate-API） | |
 
 這些都是公開頁面使用的非正式端點，任天堂改版時可能要調整 `scripts/fetch.mjs`。抓取時有間隔，不要把頻率調太高。
@@ -57,6 +61,7 @@ npm test
 
 - `data/match-report.json`：台灣有上架、但沒對上日本或美國的遊戲。
 - `data/links.json`：手動對應，例如 `{ "70010000131657": { "jp": "70010000xxxxxx", "us": "persona-4-revival-switch-2" } }`（鍵可以是台灣 nsuid，或網址裡的遊戲 id，例如 `aaaa`、NS2 Edition 為 `eaaaa`）。
+- `data/extra.json`：手動追蹤官網清單沒有的商品（例如 eShop 的組合商品）。在電腦瀏覽器打開 eShop 網頁版的商品頁，網址最後那串 70 開頭的數字就是 nsuid：`[{ "nsuid": "70070000xxxxxx", "name": "逆轉裁判123＋456 組合", "platform": "switch", "regions": ["TW", "HK"] }]`。之後每次更新都會抓它的價格。
 - `data/aliases.json`：俗稱，鍵是遊戲 id（網址 `#game-` 後面那段），例如 `{ "aaaa": ["瑪車", "MKW"] }`。
 - `data/overrides.json`：說明文字抓不到的強化項目或備註，例如 `{ "<遊戲 id>": { "features": [{ "f": "60fps", "q": "官方公告原文", "src": "公告網址" }], "note": "…" } }`。請只填有官方出處的資訊。
 
@@ -67,7 +72,7 @@ public/            網站（純 HTML/CSS/JS，無建置步驟）
   js/text.js       名稱正規化與搜尋（前後端共用）
   js/store.js      願望清單存放（瀏覽器 localStorage）
   js/app.js        畫面與路由
-  data/            games.json（清單，精簡格式）、d/*.json（遊戲頁的詳細資料，分 64 個檔案），都由 fetch 產生
+  data/            games.json（清單，精簡格式）、d/*.json（遊戲頁的詳細資料、介紹、截圖、評價，分 256 個檔案），都由 fetch 產生
 scripts/fetch.mjs  抓取、跨區比對、價格、匯率、歷史
 ```
 

@@ -32,6 +32,7 @@ button,select,input{font:inherit;color:inherit}
 .top nav a:hover{color:var(--ink)}
 .top nav a[aria-current]{color:var(--ink)}
 .top nav a[aria-current]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--ink)}
+.top nav b[hidden]{display:none}
 .top nav b{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:600;line-height:1}
 #cur{flex:none;min-height:40px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);padding:0 8px;font-size:14px}
 @media(max-width:700px){.bar-top{flex-wrap:wrap;padding-top:8px}.top nav{order:3;flex-basis:100%;margin-inline:-10px}#cur{margin-left:auto}}
@@ -171,3 +172,46 @@ main{min-height:70vh}
 .due{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:6px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:600;line-height:1;white-space:nowrap;box-shadow:0 2px 8px rgb(0 0 0/.25)}
 .wi .due{top:6px;left:6px;height:22px;font-size:12px;padding:0 6px}
 .due-t{color:var(--accent);font-weight:600;font-style:normal}
+
+/* 遊戲頁：評價、影片與圖片、介紹 */
+.rates{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:18px}
+.rates>span{display:flex;flex-direction:column;line-height:1.25;font-size:14px}
+.rates small{font-size:12px;color:var(--muted)}
+.rates b{font-size:17px}
+.rates .score{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--ink);font-size:19px;font-weight:600;line-height:1}
+.gal-nav{display:flex;gap:8px}
+.gal-nav .btn{width:44px;padding:0;font-size:20px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.shot{position:relative;flex:0 0 min(520px,84%);aspect-ratio:16/9;scroll-snap-align:start;border:0;padding:0;border-radius:var(--r-md);overflow:hidden;background:var(--sunk);cursor:pointer;display:block}
+.shot img,.shot iframe{display:block;width:100%;height:100%;object-fit:cover;border:0}
+.play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgb(0 0 0/.6)}
+.play::after{content:"";position:absolute;left:25px;top:20px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.seg{display:flex;gap:6px}
+.seg .chip{min-height:36px}
+.about{max-width:70ch}
+.catch{font-weight:600;font-size:17px;margin-bottom:10px}
+.desc{white-space:pre-line;line-height:1.8;margin-bottom:8px}
+.prow.steam{border-top:1px dashed var(--line)}
+.prow .rn .pc{color:var(--muted);font-weight:400}
+.prow.steam.is-low .rn .pc{color:var(--accent)}
+
+/* 歷史價格 */
+.atl{font-size:13px;font-weight:600;color:var(--accent)}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.hstats div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
+.hstats span,.hstats small{font-size:12px;color:var(--muted)}
+.hstats b{font-size:19px;font-weight:600}
+.hstats .lo{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.hstats .lo b,.hstats .lo small{color:var(--accent)}
+.chart{position:relative;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);padding:8px 8px 0}
+.chart svg{display:block;width:100%;touch-action:pan-y}
+.chart .grid{stroke:var(--line)}
+.chart .yl{font-size:11px;fill:var(--muted);text-anchor:end}
+.chart .xl{font-size:11px;fill:var(--muted);text-anchor:middle}
+.chart .line{fill:none;stroke:var(--ink);stroke-width:2}
+.chart .dot{fill:var(--ink)}
+.chart .dot.low{fill:var(--accent)}
+.chart .lowline{stroke:var(--accent);stroke-dasharray:4 4}
+.chart .lowtxt{font-size:11px;fill:var(--accent)}
+.chart .guide{stroke:var(--muted);stroke-dasharray:2 3}
+.tip{position:absolute;top:8px;width:120px;padding:4px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:12px;text-align:center;pointer-events:none}

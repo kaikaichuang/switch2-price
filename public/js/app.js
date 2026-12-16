@@ -69,7 +69,7 @@ function inflate(x) {
     id: x.id, kind: x.k, release: x.r || null, img: imgUrl(x.i), alias: x.a || [], x: x.x || [],
     names: { main: x.n, hk: x.h || null, ja: x.j || null, en: x.e || null },
     tc: f.includes('t'), sc: f.includes('s'), digitalOnly: f.includes('d'), pkg: f.includes('p') ? true : f.includes('d') ? false : null,
-    upgrade: f.includes('u'), demo: f.includes('v'), tbd: f.includes('b'), r: {},
+    upgrade: f.includes('u'), demo: f.includes('v'), tbd: f.includes('b'), adult: f.includes('m'), atLow: f.includes('h'), bundle: f.includes('g'), r: {},
   }
   const t = Date.now()
   for (const [r, [cur, reg, end, s]] of Object.entries(x.p)) {
@@ -113,14 +113,17 @@ function keys(g) {
   return g._keys
 }
 
-// 遊戲頁需要的詳細資料分成 64 個檔案，用到才載入
+// 遊戲頁需要的詳細資料分成 256 個檔案，用到才載入
 const shards = new Map()
 async function loadDetail(g) {
   if (g._d) return
   const n = shard(g.id)
   if (!shards.has(n)) shards.set(n, fetch(`data/d/${n}.json`).then(r => r.json()).catch(() => ({})))
   const d = (await shards.get(n))[g.id] || {}
-  Object.assign(g, { publisher: d.pub || null, relFrom: d.rf || null, langs: d.l || [], genre: d.g || [], code: d.c || null, feats: d.ft || [], note: d.no || null, hist: d.hi || {}, _d: true })
+  Object.assign(g, {
+    publisher: d.pub || null, relFrom: d.rf || null, langs: d.l || [], genre: d.g || [], code: d.c || null, feats: d.ft || [], note: d.no || null, hist: d.hi || {},
+    catch: d.hc || null, desc: { ja: d.ja || null, en: d.en || null }, shots: d.sh || [], videos: d.yt || [], steam: d.st || null, _d: true,
+  })
   for (const [r, ns] of Object.entries(d.ns || {})) if (g.r[r]) g.r[r].nsuid = ns
   if (d.us && g.r.US) g.r.US.slug = d.us
 }
@@ -135,6 +138,7 @@ const FILTERS = [
   ['upg', '可升級', g => g.upgrade],
   ['fps', '60fps 以上', g => g.x.some(f => /fps/.test(f))],
   ['soon', '未發售', g => !g.release || g.release > today],
+  ['atl', '史低', g => g.atLow],
 ]
 const big = 1e12
 const byOff = (a, b) => b._max - a._max || (a._low?.twd ?? big) - (b._low?.twd ?? big)
@@ -152,7 +156,8 @@ function results(kind) {
   const s = st[kind]
   const t = terms(s.q, D.s2t)
   const fs = FILTERS.filter(([k]) => s.f.has(k)).map(f => f[2])
-  let list = G.filter(g => platOk(g, s.plat) && fs.every(f => f(g)))
+  // 成人擦邊類遊戲只在搜尋名稱時出現
+  let list = G.filter(g => (t.length || !g.adult) && platOk(g, s.plat) && fs.every(f => f(g)))
   if (kind === 'deals') list = list.filter(g => s.region ? g.r[s.region]?.off > 0 : g._max > 0)
   else if (s.region) list = list.filter(g => g.r[s.region]?.now)
   const sorter = SORTS[s.sort][1]
@@ -168,6 +173,7 @@ function cover(g) {
 
 function labels(g, all) {
   const t = [PLAT[g.kind]]
+  if (g.bundle) t.push('組合商品')
   if (g.tc) t.push('繁中')
   if (g.digitalOnly) t.push('僅數位版')
   for (const f of g.x.filter(f => /fps|4K|HDR/.test(f)).slice(0, all ? 9 : 1)) t.push(f)
@@ -196,7 +202,7 @@ function card(g, region) {
     <span class="art">${cover(g)}${dueBadge(g, region || p?.r)}</span>
     <h3>${esc(g._name)}</h3>
     <p class="meta">${labels(g)}</p>
-    <p class="price">${p ? `<b>${inCur(p.now, p.cur)}</b>${off ? `<em class="off">−${off}%</em>` : ''}<span class="rg">${REG[p.r]}</span>` : `<span class="rg">${esc(releaseText(g))}</span>`}</p>
+    <p class="price">${p ? `<b>${inCur(p.now, p.cur)}</b>${off ? `<em class="off">−${off}%</em>` : ''}<span class="rg">${REG[p.r]}</span>${g.atLow ? '<span class="atl">史低</span>' : ''}` : `<span class="rg">${esc(releaseText(g))}</span>`}</p>
   </a>`
 }
 
@@ -217,7 +223,7 @@ function spot(g) {
 }
 
 function priceRows(g) {
-  const top = Math.max(...g._o.map(o => o.twd), 1)
+  const top = Math.max(...g._o.map(o => o.twd), g.steam?.p?.[0] || 0, 1)
   const go = (r, p) => { const u = eshop(r, p); return u ? `<a class="link" href="${esc(u)}" target="_blank" rel="noopener">eShop</a>` : '<span></span>' }
   return REGIONS.map(r => {
     const p = g.r[r]
@@ -234,7 +240,8 @@ function priceRows(g) {
       if (p.end) sub.push(`${ms <= DUE ? `<em class="due-t">${left(ms)}</em> ` : ''}特價至 ${dayTime(p.end)}`)
     }
     if (STATUS[p.st]) sub.push(STATUS[p.st])
-    if (hl) sub.push(`史低 ${money(hl[1], p.cur)}（${esc(date(hl[0]))}）`)
+    if (hl && p.now <= hl[1] && h.some(x => x[1] > p.now)) sub.push('<em class="due-t">目前史低</em>')
+    else if (hl) sub.push(`史低 ${money(hl[1], p.cur)}（${esc(date(hl[0]))}）`)
     return `<div class="prow${low ? ' is-low' : ''}">
       <span class="rn">${REG[r]}${low ? '<em>最低</em>' : ''}</span>
       <span class="track"><i style="width:${Math.max(3, o.twd / top * 100).toFixed(1)}%"></i></span>
@@ -242,7 +249,24 @@ function priceRows(g) {
       <span class="sub">${sub.join(' · ')}</span>
       ${go(r, p)}
     </div>`
-  }).join('')
+  }).join('') + steamRow(g, top)
+}
+
+// Steam 台灣區（PC 版）價格：不同平台，放在最後一列對照
+function steamRow(g, top) {
+  const s = g.steam
+  if (!s?.p) return ''
+  const [nowP, reg, off] = s.p
+  const sub = []
+  if (st.cur !== 'TWD') sub.push(money(nowP, 'TWD'))
+  if (off) sub.push(`原價 <s>${money(reg, 'TWD')}</s><em class="off">−${off}%</em>`)
+  return `<div class="prow steam${g._low && nowP < g._low.twd ? ' is-low' : ''}">
+    <span class="rn">Steam<em class="pc">台灣 · PC 版</em></span>
+    <span class="track"><i style="width:${Math.max(3, nowP / top * 100).toFixed(1)}%"></i></span>
+    <b class="amt">${inCur(nowP, 'TWD')}</b>
+    <span class="sub">${sub.join(' · ')}</span>
+    <a class="link" href="https://store.steampowered.com/app/${esc(s.a)}/" target="_blank" rel="noopener">Steam</a>
+  </div>`
 }
 
 // ---------- 願望清單：降價偵測 ----------
@@ -331,14 +355,15 @@ function wishBox(g) {
 
 // ---------- 畫面 ----------
 function home() {
-  const deals2 = G.filter(g => g.kind !== 'ns1' && g._max > 0 && g._low).sort((a, b) => byOff(a, b) || b._o.length - a._o.length)
+  const V = G.filter(g => !g.adult) // 首頁不放成人擦邊類
+  const deals2 = V.filter(g => g.kind !== 'ns1' && g._max > 0 && g._low).sort((a, b) => byOff(a, b) || b._o.length - a._o.length)
   const feat = deals2.find(g => g.tc && g._o.length >= 3) || deals2[0]
-  const deals1 = G.filter(g => g.kind === 'ns1' && g._max > 0 && g.tc && g._o.length >= 2 && g._regTwd >= 500).sort(byOff).slice(0, 8)
-  const due = G.filter(g => g._due <= DUE && g._low)
+  const deals1 = V.filter(g => g.kind === 'ns1' && g._max > 0 && g.tc && g._o.length >= 2 && g._regTwd >= 500).sort(byOff).slice(0, 8)
+  const due = V.filter(g => g._due <= DUE && g._low)
   const dueTop = [...due].sort((a, b) => (b.tc - a.tc) || (b._o.length - a._o.length) || b._regTwd - a._regTwd).slice(0, 8)
-  const recent = G.filter(g => g.kind !== 'ns1' && g.release && g.release <= today && g._low).slice(0, 8)
-  const soon = G.filter(g => g.kind !== 'ns1' && g.release > today).sort((a, b) => a.release.localeCompare(b.release)).slice(0, 8)
-  const count = k => G.filter(FILTERS.find(f => f[0] === k)[2]).length
+  const recent = V.filter(g => g.kind !== 'ns1' && g.release && g.release <= today && g._low).slice(0, 8)
+  const soon = V.filter(g => g.kind !== 'ns1' && g.release > today).sort((a, b) => a.release.localeCompare(b.release)).slice(0, 8)
+  const count = k => V.filter(FILTERS.find(f => f[0] === k)[2]).length
   const chips = [['sale', 'deals'], ['due', 'deals'], ['tc', 'games'], ['ns2e', 'games']]
   view.innerHTML = `<div class="wrap">
   <section class="sec">
@@ -422,6 +447,11 @@ function list(kind) {
 }
 
 function verdict(g) {
+  const sp = g.steam?.p?.[0]
+  const steamTip = sp && g._low && sp < g._low.twd ? `；Steam（PC 版）更便宜，${money(conv(sp, 'TWD'), st.cur)}` : ''
+  return switchVerdict(g) + steamTip
+}
+function switchVerdict(g) {
   const low = g._low
   if (!low) return '各區都還沒開賣'
   if (g._o.length === 1) return `只有<b>${REG[low.r]}</b>有販售`
@@ -458,6 +488,7 @@ async function game(g) {
       ${alt.length ? `<p class="alt">${alt.map(esc).join('<br>')}</p>` : ''}
       <p class="meta">${labels(g, true)}</p>
       <p class="meta">${[esc(g.publisher || ''), esc(releaseText(g))].filter(Boolean).join(' · ')}</p>
+      ${rating(g)}
       <div class="acts" id="wish">${wishBox(g)}</div>
     </div>
   </section>
@@ -466,6 +497,9 @@ async function game(g) {
     <p class="verdict">${verdict(g)}</p>
     <div class="rows">${priceRows(g)}</div>
   </section>
+  ${histSection(g)}
+  ${gallery(g)}
+  ${about(g)}
   <section class="sec"><div class="cols">
     <div>
       <div class="head"><h2>版本</h2></div>
@@ -492,6 +526,177 @@ async function game(g) {
     </div>
   </div></section></div>`
   bindWish(g)
+  bindGallery()
+  bindAbout(g)
+  bindHist(g)
+}
+
+// ---------- 歷史價格：價格有變動才記一筆，畫成階梯線（價格維持到下一次變動） ----------
+const HR = { r: null, days: 90 }
+function histSection(g) {
+  const regs = REGIONS.filter(r => g.hist?.[r]?.length && g.r[r])
+  if (!regs.length) return ''
+  HR.r = regs.includes(g._low?.r) ? g._low.r : regs[0]
+  const first = Math.min(...regs.map(r => Date.parse(g.hist[r][0][0])))
+  return `<section class="sec">
+    <div class="head"><h2>歷史價格</h2>
+      <div class="seg" id="hdays">${[[30, '30 天'], [90, '90 天'], [0, '全部']].map(([d, l]) => `<button class="chip" type="button" data-days="${d}" aria-pressed="${d === HR.days}">${l}</button>`).join('')}</div>
+    </div>
+    <div class="chips" id="hreg">${regs.map(r => `<button class="chip" type="button" data-reg="${r}" aria-pressed="${r === HR.r}">${REG[r]}</button>`).join('')}</div>
+    <div class="hstats" id="hstats"></div>
+    <div class="chart"><svg id="hsvg" role="img" aria-label="歷史價格走勢"></svg><div class="tip" id="htip" hidden></div></div>
+    <p class="muted small">${esc(date(new Date(first).toISOString().slice(0, 10)))} 起開始紀錄，每 6 小時更新；換算用目前匯率</p>
+  </section>`
+}
+
+function histSeries(g) {
+  const p = g.r[HR.r]
+  const pts = g.hist[HR.r].map(([d, v]) => [Date.parse(d + 'T00:00:00'), v])
+  const end = Date.now()
+  if (p.now && p.now !== pts[pts.length - 1][1]) pts.push([end - 1, p.now]) // 特價過期等網頁端的變化
+  return { pts, end, cur: p.cur, now: p.now }
+}
+
+function drawHist(g) {
+  const svg = $('#hsvg')
+  if (!svg) return
+  const { pts, end, cur, now: nowP } = histSeries(g)
+  const vals = pts.map(x => x[1])
+  const lo = Math.min(...vals), hi = Math.max(...vals)
+  const loDate = g.hist[HR.r].find(x => x[1] === lo)?.[0] || today
+  const isLow = nowP <= lo && hi > lo
+  $('#hstats').innerHTML = [
+    ['目前', nowP, isLow ? '目前史低' : ''],
+    ['史低', lo, date(loDate)],
+    ['高峰', hi, ''],
+  ].map(([k, v, note], i) => `<div class="${i === 1 ? 'lo' : ''}${i === 0 && isLow ? ' lo' : ''}"><span>${k}</span><b>${inCur(v, cur)}</b><small>${cur !== st.cur ? money(v, cur) + ' ' : ''}${esc(note)}</small></div>`).join('')
+
+  const W = svg.clientWidth || 600, H = 240, L = 64, R = 12, T = 14, B = 28
+  const start = HR.days ? end - HR.days * 864e5 : Math.min(pts[0][0], end - 7 * 864e5)
+  const prior = pts.filter(x => x[0] <= start).pop()
+  const s = [...(prior ? [[start, prior[1]]] : []), ...pts.filter(x => x[0] > start)]
+  if (!s.length) s.push([start, pts[0][1]])
+  s.push([end, s[s.length - 1][1]])
+  const vs = s.map(x => conv(x[1], cur))
+  let ymin = Math.min(...vs, conv(lo, cur)), ymax = Math.max(...vs)
+  if (ymax - ymin < ymax * 0.1) { ymin -= ymax * 0.1; ymax += ymax * 0.05 }
+  const x = t => L + (t - Math.max(start, s[0][0])) / (end - Math.max(start, s[0][0]) || 1) * (W - L - R)
+  const y = v => T + (1 - (v - ymin) / (ymax - ymin || 1)) * (H - T - B)
+  let d = `M${x(s[0][0]).toFixed(1)},${y(vs[0]).toFixed(1)}`
+  for (let i = 1; i < s.length; i++) d += `H${x(s[i][0]).toFixed(1)}V${y(vs[i]).toFixed(1)}`
+  const yt = [0, 1, 2, 3].map(i => ymin + (ymax - ymin) * i / 3)
+  // 橫軸刻度放在每天午夜，依天數拉開間隔，避免同一天重複出現
+  const t0 = s[0][0]
+  const step = Math.max(1, Math.ceil((end - t0) / 864e5 / 5))
+  const first = new Date(t0)
+  first.setHours(0, 0, 0, 0)
+  if (first.getTime() < t0) first.setDate(first.getDate() + 1)
+  const xt = []
+  for (const d = first; d.getTime() <= end; d.setDate(d.getDate() + step)) xt.push(d.getTime())
+  if (!xt.length) xt.push(t0)
+  const short = v => SYM[st.cur] + Math.round(v).toLocaleString('en-US')
+  const ylo = y(conv(lo, cur))
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`)
+  svg.setAttribute('height', H)
+  svg.innerHTML = `
+    ${yt.map(v => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="yl" x="${L - 8}" y="${(y(v) + 4).toFixed(1)}">${short(v)}</text>`).join('')}
+    ${xt.map(t => `<text class="xl" x="${x(t).toFixed(1)}" y="${H - 8}">${day(t)}</text>`).join('')}
+    <line class="lowline" x1="${L}" x2="${W - R}" y1="${ylo.toFixed(1)}" y2="${ylo.toFixed(1)}"/>
+    <text class="lowtxt" x="${L + 6}" y="${(ylo - 6).toFixed(1)}">史低 ${short(conv(lo, cur))}</text>
+    <path class="line" d="${d}"/>
+    ${s.slice(0, -1).map((p, i) => `<circle class="${p[1] === lo ? 'dot low' : 'dot'}" cx="${x(p[0]).toFixed(1)}" cy="${y(vs[i]).toFixed(1)}" r="3.5"/>`).join('')}
+    <line class="guide" id="hguide" y1="${T}" y2="${H - B}" x1="-10" x2="-10"/>`
+  svg.onpointermove = e => {
+    const r = svg.getBoundingClientRect()
+    const px = (e.clientX - r.left) / r.width * W
+    if (px < L || px > W - R) return hideTip()
+    const t = Math.max(start, s[0][0]) + (px - L) / (W - L - R) * (end - Math.max(start, s[0][0]))
+    const v = (s.filter(p => p[0] <= t).pop() || s[0])[1]
+    const tip = $('#htip')
+    $('#hguide').setAttribute('x1', px); $('#hguide').setAttribute('x2', px)
+    tip.hidden = false
+    tip.textContent = `${day(t)}　${inCur(v, cur)}`
+    tip.style.left = `${Math.min(r.width - 120, Math.max(0, px / W * r.width - 60))}px`
+  }
+  const hideTip = () => { $('#htip').hidden = true; $('#hguide')?.setAttribute('x1', -10); $('#hguide')?.setAttribute('x2', -10) }
+  svg.onpointerleave = hideTip
+}
+
+let histObserver = null
+function bindHist(g) {
+  if (!$('#hsvg')) return
+  for (const b of view.querySelectorAll('[data-days]')) b.addEventListener('click', () => {
+    HR.days = Number(b.dataset.days)
+    for (const x of view.querySelectorAll('[data-days]')) x.setAttribute('aria-pressed', x === b)
+    drawHist(g)
+  })
+  for (const b of view.querySelectorAll('[data-reg]')) b.addEventListener('click', () => {
+    HR.r = b.dataset.reg
+    for (const x of view.querySelectorAll('[data-reg]')) x.setAttribute('aria-pressed', x === b)
+    drawHist(g)
+  })
+  histObserver?.disconnect()
+  histObserver = new ResizeObserver(() => drawHist(g))
+  histObserver.observe($('#hsvg'))
+}
+
+// 評價：任天堂 eShop 沒有公開玩家評分，這裡用同名 PC 版在 Steam 上的資料
+function rating(g) {
+  const s = g.steam
+  if (!s || (!s.m && !s.r)) return ''
+  return `<div class="rates">
+    ${s.m ? `<span class="score">${esc(s.m)}</span><span>Metacritic<small>媒體評分（PC 版）</small></span>` : ''}
+    ${s.r ? `<span><b>${Number(s.r).toLocaleString('en-US')}</b><small>Steam 玩家推薦</small></span>` : ''}
+    <a class="link small" href="https://store.steampowered.com/app/${esc(s.a)}/" target="_blank" rel="noopener">Steam 頁面</a>
+  </div>`
+}
+
+function gallery(g) {
+  const vids = g.videos.map(id => `<button class="shot" type="button" data-yt="${esc(id)}" aria-label="播放影片"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button>`)
+  const shots = g.shots.map(h => `<a class="shot" href="${esc(D.img.j + h)}.jpg" target="_blank" rel="noopener"><img src="${esc(D.img.j + h)}.jpg" alt="" loading="lazy"></a>`)
+  if (!vids.length && !shots.length) return ''
+  return `<section class="sec">
+    <div class="head"><h2>影片與圖片</h2><div class="gal-nav"><button class="btn sec" type="button" data-dir="-1" aria-label="上一張">‹</button><button class="btn sec" type="button" data-dir="1" aria-label="下一張">›</button></div></div>
+    <div class="strip" id="strip" tabindex="0">${[...vids, ...shots].join('')}</div>
+  </section>`
+}
+
+function bindGallery() {
+  const strip = $('#strip')
+  if (!strip) return
+  const go = dir => strip.scrollBy({ left: dir * strip.clientWidth * 0.85, behavior: 'smooth' })
+  for (const b of view.querySelectorAll('[data-dir]')) b.addEventListener('click', () => go(Number(b.dataset.dir)))
+  strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) })
+  strip.addEventListener('click', e => {
+    const b = e.target.closest('[data-yt]')
+    if (!b) return
+    const f = document.createElement('iframe')
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0`
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+    f.allowFullscreen = true
+    f.title = '遊戲影片'
+    b.replaceChildren(f)
+    b.removeAttribute('data-yt')
+  })
+}
+
+const ABOUT = { ja: ['日文', '日本官網說明'], en: ['English', '美國商店說明'] }
+function about(g) {
+  const langs = Object.keys(ABOUT).filter(k => g.desc[k])
+  if (!langs.length) return ''
+  return `<section class="sec">
+    <div class="head"><h2>介紹</h2>${langs.length > 1 ? `<div class="seg">${langs.map((k, i) => `<button class="chip" type="button" data-lang="${k}" aria-pressed="${!i}">${ABOUT[k][0]}</button>`).join('')}</div>` : ''}</div>
+    <div class="about" id="about">${aboutText(g, langs[0])}</div>
+  </section>`
+}
+const aboutText = (g, k) => `${k === 'ja' && g.catch ? `<p class="catch">${esc(g.catch)}</p>` : ''}<p class="desc">${esc(g.desc[k])}</p><p class="muted small">${ABOUT[k][1]}</p>`
+function bindAbout(g) {
+  for (const b of view.querySelectorAll('[data-lang]')) {
+    b.addEventListener('click', () => {
+      for (const x of view.querySelectorAll('[data-lang]')) x.setAttribute('aria-pressed', x === b)
+      $('#about').innerHTML = aboutText(g, b.dataset.lang)
+    })
+  }
 }
 
 function bindWish(g) {

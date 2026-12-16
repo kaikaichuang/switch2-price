@@ -60,3 +60,12 @@ test('分片編號固定且在範圍內', async () => {
   assert.equal(shard('aaaa'), shard('aaaa'))
   for (const id of ['aaaa', 'eaaaa', 'saaaa', 'n70010000119862']) assert.ok(shard(id) >= 0 && shard(id) < SHARDS)
 })
+
+test('英文重音不影響搜尋，pokemon 也找得到寶可夢', () => {
+  assert.equal(norm('Pokémon LEGENDS Z-A'), norm('pokemon legends z-a'))
+  assert.ok(score([norm('寶可夢傳說 Z-A')], terms('pokemon')) > 0)
+  assert.ok(score([norm('Pokémon™ Legends: Z-A')], terms('pokemon za')) > 0)
+  assert.equal(norm('ガ'), norm('が'), '日文濁音保留')
+  assert.notEqual(norm('ガ'), norm('カ'))
+})
+

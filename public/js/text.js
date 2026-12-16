@@ -13,7 +13,8 @@ const EDITION = [
 const clean = s => String(s ?? '').replace(/[™®©]/g, '')
 
 export function norm(input, s2t) {
-  let s = clean(input).normalize('NFKC').toLowerCase()
+  // 拿掉英文字母上的重音（Pokémon → pokemon）；日文濁音符號不在這個範圍，不受影響
+  let s = clean(input).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFKC').toLowerCase()
   for (const re of EDITION) s = s.replace(re, ' ns2e ')
   // 平假名 → 片假名，讓「まりお」也能對上「マリオ」
   s = s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60))
@@ -53,7 +54,7 @@ const SYNONYMS = [
   [['马力欧', '馬力歐', '马里奥', '馬里奧', '瑪莉歐', '玛利欧'], '瑪利歐'],
   [['塞尔达', '塞爾達', '萨尔达'], '薩爾達'],
   [['大金刚', '大金剛', '森喜刚', '森喜剛'], '咚奇剛'],
-  [['精灵宝可梦', '精靈寶可夢', '神奇宝贝', '神奇寶貝', '口袋妖怪', '宝可梦'], '寶可夢'],
+  [['精灵宝可梦', '精靈寶可夢', '神奇宝贝', '神奇寶貝', '口袋妖怪', '宝可梦', 'pokemon', 'ポケモン'], '寶可夢'],
   [['喷射战士', '噴射戰士', '漆弹', '漆彈'], '斯普拉遁'],
   [['银河战士', '銀河戰士'], '密特羅德'],
   [['八方旅人'], '歧路旅人'],
@@ -100,8 +101,8 @@ export function score(keys, termList) {
   return total
 }
 
-// 詳細資料分成 64 個檔案，遊戲頁只載入需要的那一個
-export const SHARDS = 64
+// 詳細資料（含介紹、截圖）分成 256 個檔案，遊戲頁只載入需要的那一個
+export const SHARDS = 256
 export function shard(id) {
   let h = 5381
   for (const c of String(id)) h = (h * 33 + c.charCodeAt(0)) >>> 0
