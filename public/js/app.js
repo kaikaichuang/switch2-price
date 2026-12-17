@@ -147,6 +147,7 @@ const SORTS = {
   off: ['折扣幅度', byOff],
   due: ['即將截止', (a, b) => a._due - b._due || byOff(a, b)],
   low: ['價格低到高', (a, b) => (a._low?.twd ?? big) - (b._low?.twd ?? big)],
+  high: ['價格高到低', (a, b) => (b._low?.twd ?? -1) - (a._low?.twd ?? -1)], // 沒有價格的排最後
   gap: ['跨區價差', (a, b) => b._gap - a._gap],
   name: ['名稱', (a, b) => a._name.localeCompare(b._name, 'zh-Hant')],
 }
