@@ -329,13 +329,6 @@
   ]
  },
  {
-  "id": "sbyd9",
-  "tw": "Smash Buddies Tennis",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbybw",
   "tw": "Kids Corner: Jigsaw Puzzle",
   "missing": [
@@ -389,6 +382,14 @@
   "id": "sbzlr",
   "tw": "IROMIZU",
   "missing": [
+   "US"
+  ]
+ },
+ {
+  "id": "sbttq",
+  "tw": "3D MiniGolf - Makeover-Edition",
+  "missing": [
+   "JP",
    "US"
   ]
  },
