@@ -147,6 +147,14 @@
   ]
  },
  {
+  "id": "sbzxr",
+  "tw": "後室95",
+  "missing": [
+   "JP",
+   "US"
+  ]
+ },
+ {
   "id": "sbxbb",
   "tw": "火星點擊器",
   "missing": [
@@ -240,13 +248,6 @@
  {
   "id": "sbqv4",
   "tw": "靈動世界",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbzmx",
-  "tw": "Neon Survivors",
   "missing": [
    "US"
   ]
@@ -381,6 +382,13 @@
  {
   "id": "sbzlr",
   "tw": "IROMIZU",
+  "missing": [
+   "US"
+  ]
+ },
+ {
+  "id": "sbgty",
+  "tw": "Franchise Tycoon",
   "missing": [
    "US"
   ]
