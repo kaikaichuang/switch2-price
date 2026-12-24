@@ -178,20 +178,12 @@
   "id": "sbzxr",
   "tw": "後室95",
   "missing": [
-   "JP",
    "US"
   ]
  },
  {
   "id": "sbxbb",
   "tw": "火星點擊器",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbxzb",
-  "tw": "DASH n CRY: Bursting",
   "missing": [
    "US"
   ]
@@ -211,13 +203,6 @@
   ]
  },
  {
-  "id": "sbzld",
-  "tw": "赫爾的海底都市計畫(Helle's Undersea City Project)",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbyez",
   "tw": "Misremember: Spot The Difference",
   "missing": [
@@ -227,13 +212,6 @@
  {
   "id": "sbzr4",
   "tw": "Make it! Steak",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbzg3",
-  "tw": "Duck Flood",
   "missing": [
    "US"
   ]
@@ -261,13 +239,6 @@
   ]
  },
  {
-  "id": "achy",
-  "tw": "Console Archives RAIDEN DX",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "ac7d",
   "tw": "大家一起找！嘛逗哩咔 -魔法租房-的出口",
   "missing": [
@@ -277,13 +248,6 @@
  {
   "id": "abz7",
   "tw": "靈動世界",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "acfb",
-  "tw": "Arcade Archives 2 GAIAPOLIS",
   "missing": [
    "US"
   ]
@@ -479,13 +443,6 @@
   ]
  },
  {
-  "id": "sbv8b",
-  "tw": "Arcade Archives GAIAPOLIS",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbx3n",
   "tw": "Cat Over Here!",
   "missing": [
@@ -593,31 +550,10 @@
   ]
  },
  {
-  "id": "sbvfa",
-  "tw": "Hentai Protocol: Final Exam",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sby5d",
-  "tw": "Dark Fantasy Girls 4",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbx9d",
   "tw": "Climb the Tsunami Obby",
   "missing": [
    "JP"
-  ]
- },
- {
-  "id": "sbyu9",
-  "tw": "Hentai Puzzle Club 2",
-  "missing": [
-   "US"
   ]
  },
  {
@@ -842,13 +778,6 @@
   "tw": "Twilight Mahjong Manor",
   "missing": [
    "JP"
-  ]
- },
- {
-  "id": "sbymc",
-  "tw": "Dog From Hell",
-  "missing": [
-   "US"
   ]
  },
  {
