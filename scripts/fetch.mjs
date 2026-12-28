@@ -404,7 +404,9 @@ async function main() {
   const prices = {}
   for (const r of REGIONS) prices[r] = await fetchPrices(r, ids(r))
 
+  // 搜尋用的字表：簡體字、日文漢字（転、歩、険…）都對應到繁體，例如「大逆轉裁判」也能找到日文名「大逆転裁判」
   const t2cn = OpenCC.Converter({ from: 'tw', to: 'cn' })
+  const j2tw = OpenCC.Converter({ from: 'jp', to: 'tw' })
   const s2t = {}
   const histFile = path.join(ROOT, 'data/history.json')
   const hist = await readJSON(histFile, await readJSON(path.join(OUT, 'history.json'), {}))
@@ -423,6 +425,10 @@ async function main() {
     for (const c of Array.from((names.tw || '') + (names.hk || ''))) {
       const sc = t2cn(c)
       if (sc !== c && sc.length === 1) s2t[sc] = c
+    }
+    for (const c of Array.from(names.ja || '')) {
+      const tc = j2tw(c)
+      if (tc !== c && tc.length === 1 && !s2t[c]) s2t[c] = tc
     }
     const langs = langCodes([...(tx?.supportedLanguages || []), ...(hx?.supportedLanguages || []), ...(ux?.langs || []), ...(jx?.lang || [])])
     const cats = [...(tx?.category || []), ...(hx?.category || [])]

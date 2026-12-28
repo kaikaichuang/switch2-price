@@ -69,3 +69,10 @@ test('英文重音不影響搜尋，pokemon 也找得到寶可夢', () => {
   assert.notEqual(norm('ガ'), norm('カ'))
 })
 
+test('日文漢字（字表）可以用繁體搜到', () => {
+  const map = { 転: '轉', 歩: '步', 険: '險', 覚: '覺' }
+  const keys = [norm('大逆転裁判1＆2　-成歩堂龍ノ介の冒險と覺悟-', map)]
+  assert.ok(score(keys, terms('大逆轉裁判1 2', map)) > 0)
+  assert.ok(score(keys, terms('成步堂', map)) > 0)
+})
+
