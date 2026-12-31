@@ -196,13 +196,6 @@
   ]
  },
  {
-  "id": "sbzh5",
-  "tw": "Palisade Provisions",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbyez",
   "tw": "Misremember: Spot The Difference",
   "missing": [
@@ -297,20 +290,6 @@
  {
   "id": "sbzqq",
   "tw": "提示猜漢字！",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbyv7",
-  "tw": "轉生成三角錐：戀愛之路 女孩篇 (Reborn as a Traffic Cone: Road to Love Girls)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbyv8",
-  "tw": "轉生成三角錐：戀愛之路 男孩篇 (Reborn as a Traffic Cone: Road to Love Boys)",
   "missing": [
    "US"
   ]
@@ -571,20 +550,6 @@
   ]
  },
  {
-  "id": "sbyw3",
-  "tw": "我嫁給了龍：馴服、進化、與動漫美男子約會 (I Married a Dragon: Tame, Evolve & Date Anime Boys)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbyw2",
-  "tw": "我娶了龍娘：馴服、進化、與動漫美少女約會 (I Married a Dragon: Tame, Evolve & Date Anime Girls)",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbxwg",
   "tw": "劍擲者",
   "missing": [
@@ -755,20 +720,6 @@
  {
   "id": "sbx9a",
   "tw": "Seven Nights Ghost 2",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx8q",
-  "tw": "性感聖誕：聖誕型男 (Sexy Christmas: Santa Boys)",
-  "missing": [
-   "US"
-  ]
- },
- {
-  "id": "sbx8p",
-  "tw": "性感聖誕：聖誕女郎 (Sexy Christmas: Santa Girls)",
   "missing": [
    "US"
   ]
@@ -1047,24 +998,10 @@
   ]
  },
  {
-  "id": "sbzsc",
-  "tw": "Obby Parkour: Pet Collector 3D",
-  "missing": [
-   "US"
-  ]
- },
- {
   "id": "sbzgw",
   "tw": "Leviathan: Rhino",
   "missing": [
    "JP"
-  ]
- },
- {
-  "id": "sbyxz",
-  "tw": "Alpha Squad: Tactical Shooter",
-  "missing": [
-   "US"
   ]
  },
  {
@@ -7162,6 +7099,13 @@
   ]
  },
  {
+  "id": "sbpu6",
+  "tw": "Football Manager 26 Touch",
+  "missing": [
+   "JP"
+  ]
+ },
+ {
   "id": "sbkqs",
   "tw": "三麗鷗全明星 魔法捉迷藏",
   "missing": [
@@ -7883,6 +7827,13 @@
   "tw": "超級卡比獵人隊",
   "missing": [
    "US"
+  ]
+ },
+ {
+  "id": "sbsrm",
+  "tw": "Learn to Play - Pumpkin Smash!",
+  "missing": [
+   "JP"
   ]
  },
  {
@@ -9001,6 +8952,13 @@
   "tw": "DIABOLIK LOVERS 魔鬼戀人 GRAND EDITION for Nintendo Switch",
   "missing": [
    "US"
+  ]
+ },
+ {
+  "id": "sbq8r",
+  "tw": "Learn to Play - Drift Moto",
+  "missing": [
+   "JP"
   ]
  },
  {
@@ -10197,6 +10155,13 @@
   "tw": "尋找失物主人！",
   "missing": [
    "US"
+  ]
+ },
+ {
+  "id": "sbrez",
+  "tw": "Learn to Play - Jungle Frog",
+  "missing": [
+   "JP"
   ]
  },
  {
